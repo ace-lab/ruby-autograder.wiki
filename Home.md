@@ -2,7 +2,7 @@ Welcome to the ruby-autograder wiki!
 
 ## Quickstart
 
-Assuming you have Prairielearn up and running locally (if not see [Installing PL locally](https://github.com/ace-lab/pl-ucb-faded-parsons-research/wiki/Getting-Set-Up#installing-prairielearn-locally) on the FPP research wiki), using this tool is as simple as 123:
+Assuming you have Prairielearn up and running locally (if not see [Installing PL locally](https://github.com/ace-lab/pl-ucb-faded-parsons-research/wiki/Getting-Set-Up#installing-prairielearn-locally) on the FPP research wiki), using this tool is as simple as counting to 4:
 
 1) In your `info.json` of the question, include the following:
 ```json
@@ -29,7 +29,23 @@ Assuming you have Prairielearn up and running locally (if not see [Installing PL
 }
 ```
 
-3) In the `tests/` directory in your question, include the complete application that the student submits to. Note: do not include the text included in `meta.json`'s `"pre-text"` and `"post-text"` fields as those will be inserted during grading.
+3) In the `tests/` directory in your question, include the complete application that the student submits to
+   in `tests/app/`. Note: do not include the text included in `meta.json`'s `"pre-text"` and `"post-text"` 
+   fields as those will be inserted during grading.
 
+4) Also in the `tests/` directory, include the instructor's solution (excluding the `"pre-text"` and 
+   `"post-text"` fields) in a file named `solution` (with no file extension).
 
+## Autograding process
+
+1. The autograder writes the content in `data['submitted_answers"]["student-parsons-solution"]` along with 
+   the pre-text and post-text provided in `meta.json` to the submission_file in `meta.json` at the line
+   provided in `meta.json` to the application in `tests/app`.
+2. Then RSpec is run on the application and the test results are gathered.
+   - If there is an issue running RSpec, the output of `rspec --format json` is printed to the console hosting PL
+     and the autograder exits without grading the submission.
+3. All excluded tests are removed and the assertions below are run. If any fail, the autograder exits with an error.
+   - The solution provided passes all non-excluded tests
+4. If all assertions pass, the score is calculated as the number of tests the student passed. and feedback
+   is their passing/failing status along with any stack traces if it was an unexpected error when running.
 
