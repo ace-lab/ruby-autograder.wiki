@@ -9,7 +9,7 @@ Assuming you have Prairielearn up and running locally (if not see [Installing PL
 "gradingMethod": "External",
 "externalGradingOptions": {
     "enabled": true,
-    "image" : "nasloon/rspec-autograder",
+    "image" : "saasbook/pl-fpp-ruby-autograder",
     "entrypoint": "/grader/run.py",
     "timeout" : 60
 }
