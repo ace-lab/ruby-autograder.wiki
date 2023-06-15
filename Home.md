@@ -2,7 +2,7 @@ Welcome to the ruby-autograder wiki!
 
 ## Quickstart
 
-Assuming you have Prairielearn up and running locally (if not see [Installing PL locally](https://github.com/ace-lab/pl-ucb-faded-parsons-research/wiki/Getting-Set-Up#installing-prairielearn-locally) on the FPP research wiki), using this tool is as simple as counting to 4:
+Assuming you have Prairielearn up and running locally (if not see [Installing PL locally](https://github.com/ace-lab/pl-ucb-faded-parsons-research/wiki/Getting-Set-Up#installing-prairielearn-locally) (even if you aren't making Faded Parsons Problems)), the following steps will allow autograding for simple ruby problems:
 
 1) In your `info.json` of the question, include the following:
 ```json
@@ -35,6 +35,8 @@ Assuming you have Prairielearn up and running locally (if not see [Installing PL
 
 4) Also in the `tests/` directory, include the instructor's solution (excluding the `"pre-text"` and 
    `"post-text"` fields) in a file named `solution` (with no file extension).
+
+5) If you are not using the [Faded Parsons Element](https://github.com/ace-lab/pl-faded-parsons), include a python script called `submission_processing.py` in `tests/` (`tests/submission_processing.py`) with a function `get_submission(data: Dict) -> str`. This function takes in the entire submission data object and should return the student's submission as plaintext.
 
 ## Autograding process
 
